@@ -19,7 +19,7 @@ A maturity model, guardrail catalogue and governance operating model for organis
 
 ## At a glance
 
-| | |
+| Component | What it covers |
 |---|---|
 | **5 stages** | From Ad hoc to Self-optimising, each with an exit gate and conditions for dropping back |
 | **5 autonomy levels** | From L1 Operator, where a human directs every step, to L5 Observer, where a human monitors with a kill switch |

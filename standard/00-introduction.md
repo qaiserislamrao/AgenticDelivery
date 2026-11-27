@@ -42,14 +42,14 @@ It is **not** a certification, a legal opinion, or a risk framework for the AI f
 ## How the parts fit together
 
 ```mermaid
-flowchart LR
-  A[Assess 12 dimensions<br/>with evidence] --> C{Earned autonomy<br/>ceiling}
-  B[Verify guardrails<br/>for each level] --> C
-  C --> D[Task autonomy gate<br/>per workflow]
+flowchart TB
+  A[Assess 12 dimensions with evidence] --> C{Earned autonomy ceiling}
+  B[Verify guardrails for each level] --> C
+  C --> D[Task autonomy gate for each workflow]
   D --> E[Autonomy register]
-  E --> F[Governance forum<br/>grants, caps, revokes]
-  F --> G[Paired metrics and<br/>demotion triggers]
-  G -->|reassess every 60-90 days| A
+  E --> F[Governance forum grants, caps and revokes]
+  F --> G[Paired metrics and demotion triggers]
+  G -->|reassess every 60 to 90 days| A
 ```
 
 1. **[Stages and autonomy levels](01-stages-and-autonomy.md)** define the path: five organisational stages, and five levels of agent autonomy from L1 Operator to L5 Observer.
