@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<!--
+  Agentic SDLC Maturity Framework: interactive self-assessment tool
+  Copyright 2026 Composable Systems
+  SPDX-License-Identifier: Apache-2.0
+  The framework content embedded in this file (stages, dimensions, guardrails,
+  governance and crosswalk text) is also available under CC-BY-4.0 in /standard.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic SDLC Maturity Framework</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a working ledger. Summary strip on top, then model, assessment, guardrails, governance, metrics, roadmap. Square edges, hairline rules, colour only for state. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --surface:#f4f4f4; --surface-2:#e5e5e5; --ink:#161616; --muted:#525252; --line:#c6c6c6;
+  --accent:#0f62fe; --on-accent:#ffffff; --accent-soft:#d0e2ff;
+  --good:#198038; --good-soft:#defbe6; --warn:#8a5300; --warn-soft:#fff1d6; --bad:#da1e28; --bad-soft:#ffd7d9;
+  --display:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){color-scheme:dark;--bg:#161616;--surface:#262626;--surface-2:#393939;--ink:#f4f4f4;--muted:#c6c6c6;--line:#525252;--accent:#78a9ff;--on-accent:#161616;--accent-soft:#002d9c;--good:#42be65;--good-soft:#044317;--warn:#f1c21b;--warn-soft:#3d2f00;--bad:#ff8389;--bad-soft:#520408;}
+}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#161616;--surface:#262626;--surface-2:#393939;--ink:#f4f4f4;--muted:#c6c6c6;--line:#525252;--accent:#78a9ff;--on-accent:#161616;--accent-soft:#002d9c;--good:#42be65;--good-soft:#044317;--warn:#f1c21b;--warn-soft:#3d2f00;--bad:#ff8389;--bad-soft:#520408;}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 64px;display:grid;gap:40px}
+main *{min-width:0}
+h1,h2,h3,h4,p{margin:0}
+h1{font:300 clamp(1.7rem,1.3rem + 1.4vw,2.3rem)/1.15 var(--display);text-wrap:balance}
+h1 b,h2 b{font-weight:600}
+h2{font:300 clamp(1.25rem,1.1rem + .6vw,1.55rem)/1.2 var(--display);text-wrap:balance}
+h3{font:600 1.02rem/1.3 var(--display)}
+h4{font:600 .9rem/1.3 var(--display)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .72rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block}
+.muted{color:var(--muted);font-size:.875rem}
+.measure{max-width:68ch}
+.stack{display:grid;gap:12px}.stack-lg{display:grid;gap:20px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.between{justify-content:space-between}
+section{display:grid;gap:20px;border-top:1px solid var(--line);padding-top:16px}
+.box{background:var(--surface);padding:16px;display:grid;gap:10px;align-content:start}
+.box .box{background:var(--bg)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px;align-items:start}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;border-bottom:1px solid var(--line)}
+nav a{color:var(--muted);text-decoration:none;font-size:.875rem;padding:10px 2px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:11px;font:500 .72rem/1 var(--body);background:var(--surface-2);color:var(--ink);white-space:nowrap}
+.tag.a{background:var(--accent-soft)}.tag.g{background:var(--good-soft)}.tag.w{background:var(--warn-soft)}.tag.b{background:var(--bad-soft)}
+.btn{font:400 .875rem/1 var(--body);min-height:38px;padding:0 14px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.btn:hover{background:var(--accent-soft);color:var(--ink)}
+.btn.solid{background:var(--accent);color:var(--on-accent)}
+.btn.solid:hover{filter:brightness(.9);color:var(--on-accent)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--surface);padding:14px;display:grid;gap:6px;border-bottom:3px solid var(--line)}
+.kpi.g{border-bottom-color:var(--good)}.kpi.w{border-bottom-color:var(--warn)}.kpi.b{border-bottom-color:var(--bad)}.kpi.a{border-bottom-color:var(--accent)}
+.kpi .v{font:300 1.9rem/1.1 var(--mono);font-variant-numeric:tabular-nums}
+.note{background:var(--surface);border-left:3px solid var(--accent);padding:12px 14px;display:grid;gap:4px}
+.note.g{border-left-color:var(--good)}.note.w{border-left-color:var(--warn)}.note.b{border-left-color:var(--bad)}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.pick{background:var(--surface);border:0;border-bottom:3px solid var(--line);padding:12px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;display:grid;gap:4px;align-content:start}
+.pick:hover{background:var(--surface-2)}
+.pick[aria-pressed="true"]{background:var(--accent-soft);border-bottom-color:var(--accent)}
+.pick .you{font:600 .68rem/1 var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.dim{background:var(--surface);padding:14px;display:grid;gap:10px;border-left:3px solid var(--line)}
+.dim.low{border-left-color:var(--bad)}
+.dim.ctl .eyebrow::after{content:" · sets autonomy ceiling";color:var(--accent)}
+.lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.lv button{font:500 .8rem/1 var(--mono);min-height:36px;background:var(--bg);border:1px solid var(--line);color:var(--ink);cursor:pointer}
+.lv button:hover{background:var(--surface-2)}
+.lv button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.desc{font-size:.875rem}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;cursor:pointer}
+.chk input{width:17px;height:17px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;width:96px;flex:none}
+.bar i{height:10px;background:var(--surface-2)}
+.bar i.on{background:var(--accent)}
+.bar i.claim{background:repeating-linear-gradient(135deg,var(--warn) 0 3px,transparent 3px 6px)}
+.prof{display:grid;gap:6px}
+.prof div{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:.82rem}
+.guard{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 12px;background:var(--surface);border-bottom:1px solid var(--bg);font-size:.875rem}
+.guard.later{opacity:.55}
+.guard.miss{box-shadow:inset 3px 0 0 var(--bad)}
+.guard input{width:17px;height:17px;margin-top:2px;accent-color:var(--accent)}
+.refs{font:400 .72rem/1.4 var(--mono);color:var(--muted)}
+.cov{font:600 .72rem/1 var(--body);padding:4px 8px;border-radius:10px;white-space:nowrap;display:inline-block}
+.cov.full{background:var(--good-soft)}.cov.new{background:var(--accent-soft)}.cov.part{background:var(--warn-soft)}.cov.ext{background:var(--surface-2)}
+.tw{overflow-x:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.86rem;text-align:left}
+th{background:var(--surface-2);font:600 .72rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:8px 12px;white-space:nowrap}
+td{padding:8px 12px;border-top:1px solid var(--surface-2);vertical-align:top}
+label.f{display:grid;gap:4px;font:600 .75rem/1.3 var(--body);color:var(--muted)}
+select,input[type=number]{height:38px;width:100%;background:var(--bg);color:var(--ink);border:0;border-bottom:1px solid var(--muted);padding:0 10px;font:400 .9rem var(--body)}
+input[type=number]{font-family:var(--mono)}
+.box select,.box input[type=number]{background:var(--bg)}
+.out{font:400 1.5rem/1.1 var(--mono);font-variant-numeric:tabular-nums}
+ul.tight{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.875rem}
+.phase{background:var(--surface);padding:14px;display:grid;gap:8px;border-top:3px solid var(--line);align-content:start}
+.phase.now{border-top-color:var(--accent);background:var(--accent-soft)}
+textarea{width:100%;min-height:140px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font:400 .78rem/1.4 var(--mono);padding:8px}
+footer{border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:960px){.split,.grid3,.grid2{grid-template-columns:1fr}.kpis,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.kpis,.grid4,.strip{grid-template-columns:1fr}.guard{grid-template-columns:22px minmax(0,1fr)}.guard>span:last-child{grid-column:2}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="stack-lg">
+  <div class="row between" style="align-items:flex-start">
+    <div class="stack">
+      <span class="eyebrow">Version 3 · Maturity model, guardrail catalogue, governance and US compliance crosswalk</span>
+      <h1>Agentic SDLC <b>Maturity Framework</b></h1>
+      <p class="muted measure">For organisations moving from traditional software delivery to agent-assisted and agent-run delivery. The central rule: autonomy is a permission that controls earn. Assess twelve dimensions with evidence, verify the guardrails each autonomy level requires, and let the lower of the two results cap what agents may do.</p>
+    </div>
+    <div class="row">
+      <button class="btn" data-act="example">Load example</button>
+      <button class="btn" data-act="clear">Start blank</button>
+      <button class="btn solid" data-act="copy">Copy summary</button>
+    </div>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#model">1 Stages</a><a href="#assess">2 Assessment</a><a href="#guardrails">3 Guardrails</a><a href="#gate">4 Task autonomy</a><a href="#govern">5 Governance</a><a href="#compliance">6 US compliance</a><a href="#metrics">7 Metrics</a><a href="#roadmap">8 Roadmap</a><a href="#changes">9 What changed</a>
+  </nav>
+  <div id="exampleNote"></div>
+  <div class="kpis" id="kpis"></div>
+  <div id="banner"></div>
+  <div id="copyOut"></div>
+</header>
+
+<section id="model">
+  <div class="stack"><span class="eyebrow">1 · The path</span><h2>Five stages, each with <b>an exit gate</b></h2>
+  <p class="muted measure">A stage describes what the organisation can safely run, and sets a ceiling on agent autonomy. Individual tasks sit at or below that ceiling (section 4). Stage 5 is a destination for low-risk, reversible workloads only. Most regulated systems should stop at Stage 3 or 4 by choice.</p></div>
+  <div class="strip" id="stageStrip"></div>
+  <div class="box" id="stageDetail"></div>
+  <div class="tw"><table><thead><tr><th>Autonomy level</th><th>Who does what</th><th>Human oversight</th></tr></thead><tbody>
+    <tr><td><b>L1 Operator</b></td><td>Human directs every step. AI suggests.</td><td>In the loop at each step</td></tr>
+    <tr><td><b>L2 Collaborator</b></td><td>Agent completes bounded tasks. Human reviews every output before it lands.</td><td>Approval of every change</td></tr>
+    <tr><td><b>L3 Consultant</b></td><td>Agent leads multi-step work and stops at defined checkpoints.</td><td>Approval at checkpoints</td></tr>
+    <tr><td><b>L4 Approver</b></td><td>Agent acts end to end. Human approves exceptions and high-impact actions.</td><td>Management by exception</td></tr>
+    <tr><td><b>L5 Observer</b></td><td>Agent acts without approval. Human monitors and can stop it.</td><td>Monitoring plus kill switch</td></tr>
+  </tbody></table></div>
+  <p class="muted">Level names follow Feng, McDonald and Zhang, <i>Levels of Autonomy for AI Agents</i> (2025), which defines levels by the role the human keeps.</p>
+</section>
+
+<section id="assess">
+  <div class="stack"><span class="eyebrow">2 · Self-assessment</span><h2>Twelve dimensions, <b>scored on evidence</b></h2>
+  <p class="muted measure">Pick the level that describes most teams today, then tick the box only if the listed evidence exists and someone other than the assessor could inspect it. A level without evidence counts one lower. Six dimensions are controls: the lowest of them sets the autonomy ceiling. The other six may trail the controls by one level before they hold the stage back.</p></div>
+  <div class="split">
+    <div class="stack-lg" id="dims"></div>
+    <aside class="stack-lg">
+      <div class="box"><span class="eyebrow">Autonomy in use today</span>
+        <label class="f" for="inUse">Highest autonomy any agent workflow runs at</label>
+        <select id="inUse" data-bind="inUse"><option value="1">L1 Operator</option><option value="2">L2 Collaborator</option><option value="3">L3 Consultant</option><option value="4">L4 Approver</option><option value="5">L5 Observer</option></select>
+        <p class="muted">Compared against the ceiling your controls support. A positive difference is control lag.</p>
+      </div>
+      <div class="box"><span class="eyebrow">Profile</span><h3>Evidenced level by dimension</h3><div class="prof" id="profile"></div>
+        <p class="muted">Solid: evidenced. Hatched: claimed without evidence.</p></div>
+      <div class="box"><span class="eyebrow">Next three moves</span><div id="moves"></div></div>
+      <div class="box"><span class="eyebrow">How the result is computed</span>
+        <ul class="tight"><li>Evidenced level = selected level, minus one if evidence is missing.</li><li>Stage = the lower of (lowest control) and (lowest other dimension + 1).</li><li>Assessed ceiling = lowest control dimension.</li><li>Audited ceiling = highest level whose guardrails in section 3 are all verified.</li><li>Earned ceiling = the lower of assessed and audited.</li></ul></div>
+    </aside>
+  </div>
+</section>
+
+<section id="guardrails">
+  <div class="stack"><span class="eyebrow">3 · Guardrail catalogue</span><h2>What must be true <b>before each autonomy level</b></h2>
+  <p class="muted measure">Guardrails accumulate: a level requires its own and every lower level's. Tick one only when it is enforced in a system and tested, not when it is written in a policy or a prompt. Instructions to a model are guidance. A guardrail is something the agent cannot talk its way past.</p></div>
+  <div class="row between">
+    <label class="f" for="target" style="min-width:260px">Target autonomy level to clear
+      <select id="target" data-bind="target"><option value="1">L1 Operator</option><option value="2">L2 Collaborator</option><option value="3">L3 Consultant</option><option value="4">L4 Approver</option><option value="5">L5 Observer</option></select></label>
+    <div id="guardSum"></div>
+  </div>
+  <div class="stack-lg" id="guards"></div>
+  <div class="box"><h3>Never delegated, at any level</h3>
+    <ul class="tight"><li>Approving, merging or releasing the agent's own work where policy requires a second party.</li><li>Changing its own permissions, guardrails, instruction files, tests or CI configuration.</li><li>Granting access, waiving a security finding or accepting a risk exception.</li><li>Committing the organisation financially, legally or to a regulator.</li><li>Deleting production data, or any change with no tested way back, without a named human approving that specific action.</li></ul></div>
+</section>
+
+<section id="gate">
+  <div class="stack"><span class="eyebrow">4 · Per-task decision</span><h2>Autonomy for <b>one workflow</b></h2>
+  <p class="muted measure">Capability is not permission. Each workflow gets the lowest level allowed by its own risk factors, and never more than the organisation's earned ceiling. Record the result in the autonomy register.</p></div>
+  <div class="box">
+    <div class="grid3">
+      <label class="f" for="g_commit">Commits money, contracts or regulatory filings<select id="g_commit" data-gate="commit"><option value="no">No</option><option value="yes">Yes</option></select></label>
+      <label class="f" for="g_crit">System criticality<select id="g_crit" data-gate="crit"><option value="3">Tier 3: internal tools, low impact</option><option value="2">Tier 2: customer-facing, recoverable</option><option value="1">Tier 1: core, regulated or safety-relevant</option></select></label>
+      <label class="f" for="g_data">Most sensitive data the agent can reach<select id="g_data" data-gate="data"><option value="public">Public or synthetic</option><option value="internal">Internal</option><option value="restricted">Personal, financial or secret</option></select></label>
+      <label class="f" for="g_reach">Where the action lands<select id="g_reach" data-gate="reach"><option value="nonprod">Branch, sandbox or staging</option><option value="prod">Production or customers</option></select></label>
+      <label class="f" for="g_rev">Can it be undone quickly, and has that been tested<select id="g_rev" data-gate="rev"><option value="yes">Yes, tested</option><option value="no">No</option></select></label>
+      <label class="f" for="g_hist">Track record of this workflow<select id="g_hist" data-gate="hist"><option value="none">New or changed model, tool or prompt</option><option value="pilot">Time-boxed pilot met its targets</option><option value="proven">Sustained record, independently reviewed</option></select></label>
+    </div>
+    <div id="gateOut"></div>
+  </div>
+</section>
+
+<section id="govern">
+  <div class="stack"><span class="eyebrow">5 · Governance operating model</span><h2>Who decides, <b>who answers</b></h2>
+  <p class="muted measure">An agent is never accountable. Every agent, workflow and agent-authored change has a named human owner, and autonomy moves up or down through a recorded decision.</p></div>
+  <div class="tw"><table><thead><tr><th>Role</th><th>Decides</th><th>Answers for</th></tr></thead><tbody>
+    <tr><td><b>Executive sponsor</b></td><td>Risk appetite: the highest autonomy allowed per criticality tier. Funding.</td><td>Outcomes and incidents at organisation level</td></tr>
+    <tr><td><b>AI engineering governance forum</b><br><span class="muted">Engineering, security, risk, architecture, product</span></td><td>Grants, caps and revokes autonomy per workflow. Approves exceptions with an expiry date.</td><td>The autonomy register and policy</td></tr>
+    <tr><td><b>Workflow owner</b></td><td>Proposes autonomy changes with evidence. Stops the workflow.</td><td>Everything the agent does in that workflow</td></tr>
+    <tr><td><b>Agent platform team</b></td><td>Approved tools, models, sandboxes, routing, tool allowlists.</td><td>Guardrails being enforced and unbypassable</td></tr>
+    <tr><td><b>Security</b></td><td>Threat model, identity and access standards, adversarial tests.</td><td>Detection and response for agent misuse</td></tr>
+    <tr><td><b>Risk and compliance</b></td><td>Risk tiering, mapping of controls to obligations.</td><td>Challenge of first-line decisions</td></tr>
+    <tr><td><b>Internal audit</b></td><td>Scope and frequency of independent testing.</td><td>Assurance that controls work as claimed</td></tr>
+    <tr><td><b>Engineers</b></td><td>Whether an agent's output is good enough to accept.</td><td>Changes they approve, whoever wrote them</td></tr>
+  </tbody></table></div>
+  <div class="grid2">
+    <div class="box"><h3>Raising autonomy</h3><ul class="tight"><li>Owner proposes the workflow, target level and stop conditions.</li><li>Task gate (section 4) run and recorded.</li><li>Guardrails for the target level verified by someone other than the owner.</li><li>Time-boxed pilot on a limited scope with agreed metrics.</li><li>Forum decision entered in the register with a review date.</li><li>Re-qualify whenever the model, tools, prompts or scope change.</li></ul></div>
+    <div class="box"><h3>Lowering autonomy, automatically</h3><ul class="tight"><li>A guardrail is bypassed, disabled or found untested.</li><li>An action cannot be attributed to an agent and a delegating person.</li><li>An agent-caused incident above the agreed severity.</li><li>Agent change failure ratio above target for two periods running.</li><li>Review load beyond reviewer capacity, or approvals too fast to be real.</li><li>Kill-switch drill fails, or the register entry passes its review date.</li></ul></div>
+  </div>
+  <p class="muted">Section 6 maps every guardrail and role here to NIST publications and US regulatory expectations. Outside the US, ISO/IEC 42001 gives a certifiable AI management system, and the <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/">OWASP Top 10 for Agentic Applications</a> is a useful threat list for the runtime and identity layers.</p>
+</section>
+
+<section id="compliance">
+  <div class="stack"><span class="eyebrow">6 · NIST and US compliance crosswalk · status as of November 2026</span><h2>How the framework lines up with <b>NIST and US requirements</b></h2>
+  <p class="muted measure">Each guardrail in section 3 carries its references. This section shows coverage by framework, the gaps the review found and closed, and what no framework of this kind can settle for you. Several key NIST documents are still drafts, so revisit this crosswalk when they are finalised.</p></div>
+  <div class="row"><span class="cov full">Covered</span><span class="cov new">Covered after v3 additions</span><span class="cov part">Partly covered</span><span class="cov ext">Outside this framework</span></div>
+  <div class="tw"><table><thead><tr><th>Framework</th><th>Status</th><th>What it expects for agent-driven delivery</th><th>Where it lands here</th><th>Coverage</th></tr></thead><tbody>
+    <tr><td><b>SSDF, SP 800-218 v1.1</b></td><td>Final. v1.2 draft (SP 800-218r1) published Dec 2025</td><td>Secure development practices in four groups: prepare the organisation (PO), protect software (PS), produce well-secured software (PW), respond to vulnerabilities (RV). The 1.2 draft adds continuous improvement (PO.6) and robust, reliable updates with staged rollout and rollback.</td><td>All four groups map to guardrails (table below). Staged rollout and rollback: ops2, ops3, ops9.</td><td><span class="cov full">Covered</span></td></tr>
+    <tr><td><b>SP 800-218A</b>, SSDF profile for generative AI</td><td>Final, Jul 2024</td><td>Written mainly for model producers. Tasks that apply to teams using models and agents: verify acquired models and components, monitor development environments for risky AI activity (PO.5.3), log model inputs and outputs (RV.1.1), validate inputs and outputs (PW.5.1), test and red-team AI (PW.8.1). Training-data tasks apply if you fine-tune.</td><td>cod6, run8, ops8, dat3, ops9, run7, dat6</td><td><span class="cov new">Covered after v3</span></td></tr>
+    <tr><td><b>NCCoE DevSecOps</b>, SP 1800-44 and the <a href="https://pages.nist.gov/nccoe-devsecops/example-implementation-1-2/mapping-ssdf.html">SSDF mapping</a></td><td>Preliminary drafts, released in parts</td><td>Maps SSDF practices to reference-model phases (plan, develop, build, test, release, deploy, operate) and to components such as SAST, artifact signing, SBOM and isolated environments. The mapping page does not yet address AI. NCCoE has said its agent identity work will be demonstrated inside this project.</td><td>Roadmap phases and guardrail layers follow the same lifecycle. Identity layer anticipates the agent identity use case.</td><td><span class="cov full">Covered</span></td></tr>
+    <tr><td><b>SP 800-53 Rev 5</b>, Release 5.2.0</td><td>Final, Aug 2025</td><td>Control catalogue. Release 5.2.0 added controls on software updates, logging syntax, root cause analysis and design for cyber resiliency.</td><td>Control IDs listed on each guardrail. Structured logging: ops8. Root cause: ops4.</td><td><span class="cov full">Covered</span></td></tr>
+    <tr><td><b>COSAiS</b>, SP 800-53 overlays for AI</td><td>In development. Single-agent and multi-agent overlays not yet published</td><td>Will tailor 800-53 controls for generative AI, predictive AI, single-agent and multi-agent systems.</td><td>Replace the 800-53 references here with the agent overlays once published.</td><td><span class="cov part">Pending NIST</span></td></tr>
+    <tr><td><b>SP 800-204D</b>, supply chain in CI/CD</td><td>Final, Feb 2024</td><td>Secure builds, provenance, attestations, SBOMs, protected pipelines.</td><td>cod2, cod3, cod5, idn3, run1</td><td><span class="cov full">Covered</span></td></tr>
+    <tr><td><b>CSF 2.0</b> and the <b>Cyber AI Profile</b> (NIST IR 8596)</td><td>CSF final. Cyber AI Profile preliminary draft, Dec 2025</td><td>Organisation-level outcomes (Govern, Identify, Protect, Detect, Respond, Recover) applied to securing AI, defending with AI and countering AI-enabled attacks.</td><td>CSF categories listed on each guardrail. Governance section maps to GV.</td><td><span class="cov full">Covered</span></td></tr>
+    <tr><td><b>AI RMF 1.0</b> and <b>Generative AI Profile</b> (AI 600-1)</td><td>Final, voluntary</td><td>Govern, map, measure and manage AI risk. AI 600-1 names 12 generative AI risks with suggested actions.</td><td>Govern: section 5. Map: task gate and gov8. Measure: section 7. Manage: demotion triggers and incident runbook. Of the 12 risks, information security, confabulation, data privacy, IP, human-AI configuration and value chain integration are covered. Risks about content your products generate are outside an SDLC framework.</td><td><span class="cov part">Partly, by design</span></td></tr>
+    <tr><td><b>Adversarial ML taxonomy</b>, AI 100-2e2025 and SP 2400-102e2026</td><td>2025 edition final. 2026 draft out for comment until 18 Dec 2026</td><td>Shared vocabulary for attacks. The 2026 draft gives agentic systems their own attack index, including agent hijacking, indirect prompt injection, memory poisoning and malicious tools.</td><td>Use it as the test catalogue for ops9 and run7. Defences: dat3, dat5, cod6, run2.</td><td><span class="cov full">Covered</span></td></tr>
+    <tr><td><b>NIST AI Agent Standards Initiative</b> and NCCoE agent identity project</td><td>In development. Concept paper Feb 2026</td><td>Identifying, authenticating and authorising agents, including delegation from people to agents without privilege escalation.</td><td>idn1 to idn6</td><td><span class="cov full">Covered in principle</span></td></tr>
+    <tr><td><b>CISA, NSA and partners</b>, Careful Adoption of Agentic AI Services</td><td>Published May 2026</td><td>Five risk categories with controls: agent identity, least privilege, human approval for high-impact actions, independent monitoring, isolation, phased rollout from low-risk tasks.</td><td>See the mapping table below.</td><td><span class="cov new">Covered after v3</span></td></tr>
+    <tr><td><b>OMB M-26-05</b></td><td>Issued Jan 2026</td><td>Rescinds M-22-18 and M-23-16. The secure software attestation form becomes optional; agencies set their own risk-based terms, which may include SBOMs.</td><td>If you sell to US agencies, expect contract-specific requests. cod5 and gov7 produce the evidence.</td><td><span class="cov full">Covered</span></td></tr>
+    <tr><td><b>OMB M-25-21 and M-25-22</b></td><td>In force for federal agencies</td><td>For high-impact AI: pre-deployment testing, impact assessment, ongoing monitoring, human oversight, operator training. Acquisition terms for AI.</td><td>ops9, gov8, ops6, run4, gov9, gov7. Applies directly only when you build or run AI for an agency.</td><td><span class="cov new">Covered after v3</span></td></tr>
+    <tr><td><b>Bank model risk</b>: SR 26-2 / OCC Bulletin 2026-13</td><td>Issued Apr 2026, replacing SR 11-7</td><td>Generative and agentic AI are explicitly out of scope. The agencies plan a request for information on AI.</td><td>Banks cannot route agent governance through model risk management. Sections 3 and 5 fill that gap until regulators act.</td><td><span class="cov full">Covered</span></td></tr>
+    <tr><td><b>NYDFS Part 500</b> and AI industry letters</td><td>Regulation in force. Letters Oct 2024 and May 2026</td><td>No new rules, but AI risk must appear in risk assessments, third-party controls and incident response. DFS has cited its letters in consent orders.</td><td>gov8, gov7, dat1, ops4</td><td><span class="cov new">Covered after v3</span></td></tr>
+    <tr><td><b>SOX IT general controls</b></td><td>In force for US-listed companies</td><td>Change management, separation of duties and access control over financially relevant systems, regardless of who or what wrote the change.</td><td>idn3, ops1, ops8, gov3</td><td><span class="cov full">Covered</span></td></tr>
+    <tr><td><b>FedRAMP and CMMC</b></td><td>In force where applicable</td><td>Authorisation boundaries for federal cloud services; NIST SP 800-171 controls for defence contract data.</td><td>Not a guardrail set. Record in the autonomy register whether an agent or AI tool touches federal data or controlled unclassified information, since that brings it into scope.</td><td><span class="cov ext">Scope flag only</span></td></tr>
+  </tbody></table></div>
+
+  <div class="grid2">
+    <div class="box"><h3>SSDF practice groups</h3>
+      <div class="tw"><table><thead><tr><th>Group</th><th>Guardrails</th></tr></thead><tbody>
+        <tr><td><b>PO</b> Prepare the organisation</td><td>gov1–gov9, run1, run2, run8. 800-218A PO.5.3 is run8. Draft PO.6 continuous improvement is the 60–90 day reassessment.</td></tr>
+        <tr><td><b>PS</b> Protect the software</td><td>idn1, idn3, dat2, dat4, dat6, cod5, ops2, ops3. 800-218A PS.1.3 (weights) applies only if you host your own models.</td></tr>
+        <tr><td><b>PW</b> Produce well-secured software</td><td>cod1–cod6, dat3, ops9, run7</td></tr>
+        <tr><td><b>RV</b> Respond to vulnerabilities</td><td>ops4, ops5, ops8, ops6</td></tr>
+      </tbody></table></div></div>
+    <div class="box"><h3>CISA agentic risk categories</h3>
+      <div class="tw"><table><thead><tr><th>Risk</th><th>Guardrails</th></tr></thead><tbody>
+        <tr><td><b>Privilege</b>: more access than the task needs</td><td>idn1, idn2, idn6, run4</td></tr>
+        <tr><td><b>Design and configuration</b>: untested third-party parts, poor segmentation</td><td>run1, cod6, gov7, ops9</td></tr>
+        <tr><td><b>Behaviour</b>: prompt injection, jailbreaks, poisoning</td><td>dat3, dat5, run4, run6, run7, ops9</td></tr>
+        <tr><td><b>Structural</b>: wide, interconnected tool access</td><td>run2, run3, run5, idn5, ops7</td></tr>
+        <tr><td><b>Accountability</b>: cannot tell why an action happened</td><td>gov3, gov5, idn4, run8, ops5, ops8</td></tr>
+      </tbody></table></div>
+      <p class="muted">The guidance also asks for monitoring that cross-checks what an agent reports against system logs. ops8 and run8 provide the two sources to compare.</p></div>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><h3>Gaps found and closed in version 3</h3><ul class="tight">
+      <li><b>AI component supply chain</b> (cod6): models, adapters, MCP servers and skills were not covered by package checks.</li>
+      <li><b>Development environment monitoring</b> (run8): rated High in 800-218A, previously only implied by session logging.</li>
+      <li><b>Input, tool call and output logging from L2</b> (ops8): full traces were only required at L4.</li>
+      <li><b>Agent configuration changes treated as releases</b> (ops9): model upgrades and prompt edits had no pre-release test or staged rollout.</li>
+      <li><b>Agent lifecycle and decommissioning</b> (idn6).</li>
+      <li><b>Delegation chains between agents</b> (idn5).</li>
+      <li><b>Vendor contract terms</b> (gov7), now that the federal attestation form is optional and buyers set their own terms.</li>
+      <li><b>Impact assessment and approver training</b> (gov8, gov9), matching OMB minimum practices and NYDFS expectations.</li>
+      <li><b>Fine-tuning and retrieval data integrity</b> (dat6), conditional on use.</li>
+      <li><b>Regulatory notification deadlines</b> added to the incident runbook (ops4).</li></ul></div>
+    <div class="box"><h3>What this crosswalk cannot settle</h3><ul class="tight">
+      <li>It is not a certification. Coverage means a guardrail addresses the expectation; an assessor still tests whether it works.</li>
+      <li>SSDF 1.2, the Cyber AI Profile, the COSAiS agent overlays, SP 2400-102e2026 and the agent identity guidance are drafts or unpublished. Recheck when they are final.</li>
+      <li>Which regulations apply depends on your sector, customers and where you operate. Confirm with counsel.</li>
+      <li>Risks in what your products generate for end users (bias, harmful content, misinformation) need a product-level AI RMF assessment, separate from this SDLC framework.</li>
+      <li>Non-US requirements are not mapped here, including those of your national and sector regulators.</li></ul></div>
+  </div>
+  <p class="muted">Sources: <a href="https://pages.nist.gov/nccoe-devsecops/example-implementation-1-2/mapping-ssdf.html">NCCoE SSDF mapping</a> · <a href="https://csrc.nist.gov/pubs/sp/800/218/r1/ipd">SSDF 1.2 draft</a> · <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218A.pdf">SP 800-218A</a> · <a href="https://csrc.nist.gov/projects/risk-management">SP 800-53 Release 5.2.0</a> · <a href="https://csrc.nist.gov/projects/cosais">COSAiS</a> · <a href="https://csrc.nist.gov/pubs/sp/800/204/d/final">SP 800-204D</a> · <a href="https://www.nist.gov/node/1901136">Cyber AI Profile</a> · <a href="https://csrc.nist.gov/News/2026/adversarial-machine-learning-taxonomy-2026-draft">SP 2400-102e2026 draft</a> · <a href="https://www.nist.gov/news-events/news/2026/02/new-concept-paper-identity-and-authority-software-agents">NCCoE agent identity</a> · <a href="https://www.whitehouse.gov/wp-content/uploads/2026/01/M-26-05-Adopting-a-Risk-based-Approach-to-Software-and-Hardware-Security.pdf">OMB M-26-05</a> · <a href="https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-13.html">OCC Bulletin 2026-13</a></p>
+</section>
+
+<section id="metrics">
+  <div class="stack"><span class="eyebrow">7 · Measurement</span><h2>Pair every speed number <b>with a stability number</b></h2>
+  <p class="muted measure">Compare agent work against your own human baseline on the same codebase, per change rather than per line. The watch thresholds below are starting points to calibrate against your own history. They are not industry benchmarks.</p></div>
+  <div class="grid3" id="calc"></div>
+  <div class="tw"><table><thead><tr><th>Governance metric</th><th>What it tells you</th><th>Direction</th></tr></thead><tbody>
+    <tr><td>Control lag count</td><td>Workflows running above their registered or earned level</td><td>Zero</td></tr>
+    <tr><td>Unattributed agent actions</td><td>Actions with no agent identity or delegating person</td><td>Zero</td></tr>
+    <tr><td>Guardrail intercepts per 100 runs</td><td>How often agents hit a deny rule. Rising: drift or attack. Zero for long: the rule may not be firing.</td><td>Stable, investigated</td></tr>
+    <tr><td>Autonomy register coverage</td><td>Share of agent workflows with owner, level, tier and in-date review</td><td>100%</td></tr>
+    <tr><td>Time to stop all agents</td><td>Measured in a drill, including credential revocation</td><td>Within target, each quarter</td></tr>
+    <tr><td>Open exceptions past expiry</td><td>Governance debt</td><td>Zero</td></tr>
+    <tr><td>Median approval time on agent changes</td><td>Very short times on large changes signal rubber-stamping</td><td>Plausible for change size</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="roadmap">
+  <div class="stack"><span class="eyebrow">8 · Transition roadmap</span><h2>From traditional delivery, <b>in order</b></h2>
+  <p class="muted measure">The highlighted phase matches your evidenced stage. Durations are indicative for a mid-sized engineering organisation. The exit evidence, not the calendar, decides when to move on.</p></div>
+  <div class="grid3" id="phases"></div>
+</section>
+
+<section id="changes">
+  <div class="stack"><span class="eyebrow">9 · Review of the first version</span><h2>What changed, <b>and why</b></h2></div>
+  <div class="grid2">
+    <div class="box"><h3>Structural changes</h3><ul class="tight">
+      <li><b>Scoring is gated, not averaged.</b> Version 1 said governance must not be outrun, then scored 60% mean plus 40% minimum, so strong tooling could lift an organisation with no runtime controls into Stage 3.</li>
+      <li><b>Autonomy is no longer a maturity dimension.</b> Scoring higher for more autonomy and less oversight rewarded removing humans. Autonomy is now an output capped by controls, and running above the cap is reported as control lag.</li>
+      <li><b>Six dimensions added</b> that a traditional organisation needs: delivery foundations, verification, agent identity, data and IP, governance and accountability, and value management. Human role became people and operating model, observability gained incident response, and model routing was folded into the platform dimension.</li>
+      <li><b>Evidence is required.</b> Version 1 labelled a radio-button choice as evidenced and let one button mark every control verified. Unevidenced levels now count one lower and there is no bulk verify.</li>
+      <li><b>Guardrails are keyed to autonomy levels</b> across six layers, replacing a release checklist that did not say what each level needs.</li>
+      <li><b>Governance operating model added:</b> roles, decision rights, promotion steps, automatic demotion triggers, never-delegate list and a standards crosswalk.</li>
+      <li><b>Stage 5 reframed</b> as selective, with exit gates for every stage and regression triggers.</li></ul></div>
+    <div class="box"><h3>Metrics and sources</h3><ul class="tight">
+      <li><b>Verification Tax Index replaced.</b> Dividing review time by agent generation time gets worse when agents get faster. Review load is now compared with human changes.</li>
+      <li><b>Defects per KLOC replaced</b> by change failure rate, since agents write more lines for the same change.</li>
+      <li><b>Cost index replaced</b> by net value per task with your own labour rate, rework and platform cost. The fixed 100 dollar rate produced flattering multiples.</li>
+      <li><b>Stage benchmark chart removed.</b> Its values had no source.</li>
+      <li><b>MIT CISR figures removed.</b> That model has four stages and measures enterprise AI overall, so its percentages cannot benchmark five SDLC stages. The 46% figure for stages 1 and 2 also conflicts with summaries of the 2025 update.</li>
+      <li><b>CSA autonomy framework v2 kept as background only.</b> The CSA labs page marks it as unofficial AI-assisted research.</li>
+      <li><b>Not verified in this review:</b> the Zheng et al. arXiv reference and the DevOps Institute Standard chapters cited in version 1. Check them before quoting.</li>
+      <li><b>Kept:</b> the seven lifecycle phases, the split between runtime and code guardrails, and the DORA 2025 finding that AI raises throughput while instability persists.</li></ul></div>
+  </div>
+  <p class="muted">Sources checked: <a href="https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf">DORA 2025</a> · <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/">OWASP Agentic Top 10</a> · <a href="https://www.nist.gov/caisi/ai-agent-standards-initiative">NIST AI Agent Standards Initiative</a> · <a href="https://cisr.mit.edu/publication/2025_0801_EnterpriseAIMaturityUpdate_WoernerSebastianWeillKaganer">MIT CISR 2025 update</a> · <a href="https://labs.cloudsecurityalliance.org/research/agentic-ai-autonomy-levels-control-framework-v2-csa-styled/">CSA autonomy levels v2</a>. Your entries are saved in this browser only.</p>
+</section>
+
+<footer class="muted">© 2026 Composable Systems. Assessment tool licensed under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Framework content licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Source and standard: <a href="https://github.com/qaiserislamrao/AgenticDelivery">github.com/qaiserislamrao/AgenticDelivery</a>.</footer>
+</main>
+
+<script>
+const LN=['','L1 Operator','L2 Collaborator','L3 Consultant','L4 Approver','L5 Observer'];
+const OVERSIGHT=['','human in the loop at each step','human approves every change','human approves at checkpoints','human manages by exception','human monitors with a kill switch'];
+const GROUPS={f:'Engineering capability',c:'Control',o:'Organisation'};
+const DIMS=[
+ {id:'f1',g:'f',name:'Delivery foundations',ev:'Pipeline configuration, test flakiness report, record of the last rollback drill.',lv:['Manual builds and releases. Tests are sparse or flaky. Rollback is improvised.','CI on every change, a trusted core test suite, scripted deploys.','Trunk-based flow, automated deploys, infrastructure as code, rehearsed rollback.','Progressive delivery with flags and canaries, and automatic rollback on SLO breach.','Reliability targets and fitness functions tune the pipeline continuously.']},
+ {id:'f2',g:'f',name:'Specification and context',ev:'Spec template, change history of instruction files, inventory of context sources.',lv:['Requirements live in tickets and heads. Prompts are improvised.','Shared instruction files and prompt templates in each repository.','Machine-checkable specs with acceptance tests. Instruction files versioned and reviewed.','Curated organisational context (decisions, service catalogue, code index) served to agents with provenance.','Context is refreshed from delivery and incident outcomes, with staleness and poisoning checks.']},
+ {id:'f3',g:'f',name:'Agent platform and orchestration',ev:'Tool and model inventory, platform architecture, list of agent-run workflows.',lv:['Personal assistants in an IDE or chat window.','Sanctioned enterprise tools with central configuration.','Agents triggered by events (issue, pull request, alert) across several lifecycle phases with defined handoffs.','A shared agent platform applies workspaces, model routing and policy uniformly from spec to deploy.','The platform reallocates work and models on measured outcome, cost and risk.']},
+ {id:'f4',g:'f',name:'Verification and quality',ev:'Branch protection rules, gate pass rates, agent versus human change failure data.',lv:['Human review is the only check on AI-assisted code.','Automated tests and scanners gate every pull request. Reviewers are trained on AI failure patterns.','Agent changes pass deterministic gates before a human sees them. Change size is limited. Tests are independent of the implementing agent.','Review is risk-tiered: low-risk changes merge on evidence, high-risk changes get focused human review.','Verification capacity is planned like production capacity. Evaluations regress every agent or model change.']},
+ {id:'c1',g:'c',name:'Agent identity and access',ev:'Agent identity inventory, credential lifetimes, one sampled action traced to its delegator.',lv:['Agents act with the developer\'s own credentials and permissions.','Agents are inventoried. Access is limited by repository and environment.','Each agent has its own identity with least-privilege, short-lived credentials and cannot approve its own work.','Credentials are issued per task, just in time. Every action is attributable to agent, delegating person and policy.','Access is verified continuously and revoked automatically on anomaly.']},
+ {id:'c2',g:'c',name:'Runtime action guardrails',ev:'Policy-as-code repository, blocked-action log, kill-switch drill result.',lv:['None. Agents can run any command the user can.','Guidance in prompts and instruction files. Sessions are logged.','Enforcement outside the model: sandboxed workspaces, tool allowlists, deny rules, approval for irreversible actions.','Budget and blast-radius limits, egress control, and a kill switch that is drilled.','Continuous adversarial testing shows agents cannot bypass or edit their guardrails.']},
+ {id:'c3',g:'c',name:'Code and supply-chain guardrails',ev:'Scanner coverage report, provenance attestation for a recent release.',lv:['Peer review only.','Static analysis, secret, licence and dependency scanning on every pull request.','Dependencies, models and agent tools verified before install. Agents cannot alter tests or CI to pass. Agent-authored changes are labelled.','Signed builds with provenance from artifact back to agent run and approver.','Continuous attestation, with evidence exported automatically for audit.']},
+ {id:'c4',g:'c',name:'Data and IP protection',ev:'Acceptable-use policy, gateway or DLP logs, matrix of approved models per data class.',lv:['No rules on what may be pasted into AI tools.','Acceptable-use policy and data classification. Approved models per data class.','Technical blocks on restricted data and secrets in context. Untrusted content is screened for injected instructions.','Memory and knowledge stores have provenance, retention and access control. Generated code is checked for licence and IP issues.','Data controls are tested continuously, including exfiltration through agent tools.']},
+ {id:'c5',g:'c',name:'Observability and incident response',ev:'Dashboard, one retrieved session trace, the last agent incident postmortem.',lv:['No visibility into AI usage.','Usage telemetry only. Incidents are handled ad hoc.','Outcome dashboards separate agent from human work. An agent incident runbook names who is on call.','Full, queryable session traces. Demotion triggers fire automatically. Postmortems update the autonomy register.','Anomaly detection across agents catches loops and cascades before impact.']},
+ {id:'o1',g:'c',name:'Governance and accountability',ev:'Forum charter, autonomy register, minutes of the last autonomy decision, audit report.',lv:['Nobody owns AI use in engineering.','Policy published. An executive sponsor and a named owner per tool.','A governance forum grants autonomy per workflow. The autonomy register records owner, risk tier and review date.','Leadership sets risk appetite. Exceptions expire. Controls get independent assurance.','Decisions run on live evidence. Controls are mapped to external standards and audited.']},
+ {id:'o2',g:'o',name:'People and operating model',ev:'Training records, role descriptions, reviewer workload data.',lv:['Individuals teach themselves. Roles are unchanged.','Training on approved tools and policy. Champions in each team.','Roles are redefined: who specifies, who supervises, who verifies. Review skills are trained and reviewer load is watched.','Career paths, incentives and team design reflect supervising agents. People still practise critical tasks so skills do not decay.','Teams redesign their own human and agent split from evidence.']},
+ {id:'o3',g:'o',name:'Value and cost management',ev:'Cost report by workflow, before and after outcome metrics.',lv:['Spend is invisible and benefits are anecdotes.','Licences and usage tracked centrally. Baseline delivery metrics recorded.','Cost per workflow tracked. Value measured as outcomes, each with a stability counterpart.','Budgets and model routing by cost, latency and risk. Investments that do not pay back are stopped.','The portfolio is rebalanced continuously on measured net value.']}
+];
+const STAGES=[null,
+ {n:'Ad hoc',s:'Traditional delivery with unmanaged, individual AI use. Humans write the code and AI suggests.',risk:'Shadow tools, data leaving the organisation, no baseline to measure against.',exit:'Tool and model inventory. Acceptable-use policy and data classification. Baseline delivery metrics. A named sponsor and owner.',back:'Unsanctioned tools reappear, or policy is not followed in practice.'},
+ {n:'Embedded',s:'Sanctioned tools inside team workflows. Agents complete bounded tasks and a human reviews every change.',risk:'Review overload and rubber-stamping as change volume rises faster than verification capacity.',exit:'Agents on their own identities in sandboxes. Deterministic gates before human review. Agent and human metrics separated. Autonomy register and governance forum running.',back:'Agents found running on developer credentials, or review load beyond capacity.'},
+ {n:'Coordinated',s:'Agents work across lifecycle phases under enforced guardrails. Humans approve at checkpoints.',risk:'Coding gains absorbed by manual release steps and security silos. Guardrails that exist on paper only.',exit:'Signed provenance. Kill switch drilled. Risk-tiered release policy as code. Queryable traces. Independent assurance completed.',back:'A guardrail bypass, an unattributed action, or a failed kill-switch drill.'},
+ {n:'Orchestrated',s:'A shared agent platform runs spec-to-deploy workflows. Humans manage by exception on lower-risk tiers.',risk:'Governance debt from controls retrofitted after scaling. Skill decay in the people who supervise.',exit:'Continuous adversarial testing. Multi-agent anomaly monitoring. Automatic demotion wired to metrics. Continuous attestation.',back:'Exceptions pile up past expiry, or change failure ratio stays above target.'},
+ {n:'Self-optimising',s:'Continuously verified delivery for workloads that are low-risk and quickly reversible. Humans monitor and set policy.',risk:'Emergent failures between agents, cascades, and slow erosion of human understanding of the system.',exit:'No further stage. Hold this level only where evidence stays current.',back:'Any lapse in continuous testing or attestation returns the workload to Stage 4.'}];
+const LAYERS={gov:'Accountability and policy',idn:'Identity and access',run:'Runtime actions',dat:'Data and context',cod:'Code and supply chain',ops:'Release and operations'};
+const TYPE={P:'Prevent',D:'Detect',C:'Correct'};
+// [id, layer, level, type, text, references, added in v3]
+const GUARDS=[
+ ['gov1','gov',1,'P','Approved tool and model inventory. Unsanctioned tools are blocked or reported.','SSDF PO.3 · 800-218A PS.3.1 · 800-53 CM-8, CM-10, CM-11 · CSF ID.AM'],
+ ['gov2','gov',1,'P','Acceptable-use policy states what data may enter prompts, licence and IP rules, and where AI may not be used.','SSDF PO.1 · 800-53 PL-4 · CSF GV.PO · AI RMF GOVERN'],
+ ['gov3','gov',2,'P','A named human owner for every agent and every agent-authored change.','SSDF PO.2 · 800-53 CM-8(4) · CSF GV.RR · CISA accountability'],
+ ['gov7','gov',2,'P','Contracts with AI tool and model vendors cover data use and retention, no training on your data without consent, incident notification, notice of model changes, and security evidence such as an SSDF attestation or SBOM.','SSDF PO.1.3 (800-218A) · 800-53 SA-4, SA-9, SR-5 · CSF GV.SC · OMB M-25-22, M-26-05',1],
+ ['gov9','gov',2,'P','People who approve or supervise agent work are trained on AI failure patterns, automation bias and what their approval commits them to.','800-53 AT-3 · CSF PR.AT · OMB M-25-21 operator training · AI RMF GOVERN',1],
+ ['gov4','gov',3,'P','Autonomy register: approved level, risk tier, owner and review date for each workflow.','SSDF PO.1 · 800-53 RA-3, CM-8 · CSF GV.RM · OMB M-25-21 use-case inventory'],
+ ['gov5','gov',3,'P','Governance forum with authority to grant, cap and revoke autonomy.','SSDF PO.2 · CSF GV.RR, GV.OV · AI RMF GOVERN · CISA accountability'],
+ ['gov8','gov',3,'P','Before an agent workflow touches personal data, customers or a regulated process, a risk and privacy impact assessment is approved and attached to its register entry.','800-53 RA-3, RA-8 · AI RMF MAP · OMB M-25-21 impact assessment · NYDFS Part 500 risk assessment',1],
+ ['gov6','gov',4,'D','Independent assurance of agent controls by audit or second line, at least yearly.','800-53 CA-2, CA-7 · CSF GV.OV, ID.IM'],
+ ['idn1','idn',2,'P','Agents run under their own identities, never a developer\'s personal credentials.','SSDF PS.1 · 800-53 IA-2, IA-4, IA-9 · CSF PR.AA · NCCoE agent identity · CISA privilege'],
+ ['idn6','idn',2,'P','Agent identities are registered before first use, reviewed periodically, and disabled with credentials revoked when the agent is retired. Orphaned agent identities are detected.','800-53 AC-2, IA-4, CM-8 · CSF PR.AA, ID.AM · CISA privilege',1],
+ ['idn2','idn',3,'P','Least-privilege, short-lived, task-scoped credentials. No standing production access.','800-53 AC-6, IA-5 · CSF PR.AA · CISA privilege'],
+ ['idn3','idn',3,'P','Separation of duties: an agent cannot approve or merge its own change, or edit its own policy, tests or CI.','SSDF PS.1.1 · 800-53 AC-5, CM-5 · SP 800-204D · SOX ITGC change control'],
+ ['idn4','idn',4,'D','Every action traceable to agent identity, delegating person and policy version.','800-53 AU-3, AU-10 · CSF PR.AA, DE.CM · CISA accountability'],
+ ['idn5','idn',4,'P','Authority never widens when an agent calls another agent or sub-agent: each hop carries the originating person and a scope no broader than its caller\'s.','800-53 AC-3, AC-6 · NCCoE agent identity concept paper · CISA structural',1],
+ ['run1','run',2,'P','Agent sessions run in isolated workspaces, not on hosts with a developer\'s full rights.','SSDF PO.5 · 800-53 SC-7, SC-39 · CSF PR.IR · CISA design'],
+ ['run2','run',3,'P','Tool and MCP server allowlist enforced outside the model. New tools need review.','SSDF PO.5 · 800-53 CM-7, CM-11 · CISA structural'],
+ ['run3','run',3,'P','Deterministic deny rules for destructive commands, plus a network egress allowlist.','800-53 SC-7, CM-7 · CSF PR.IR'],
+ ['run4','run',3,'P','Named human approval for irreversible or high-impact actions: migrations, deletions, production config, external sends.','800-53 AC-3(2) · OMB M-25-21 human oversight · CISA behavior'],
+ ['run8','run',3,'D','Agent activity in development environments is monitored as it happens, with alerts on risky behaviour such as credential access, unexpected network calls or edits to protected files.','SSDF PO.5.3 (800-218A, High) · 800-53 SI-4 · CSF DE.CM · CISA accountability',1],
+ ['run5','run',4,'C','Spend, rate and blast-radius limits per agent and per run, with automatic halt on breach.','800-53 SC-6, AC-6 · CISA structural'],
+ ['run6','run',4,'C','Kill switch that stops all agents and revokes their credentials within a set time, drilled quarterly.','800-53 IR-4, SI-17 · CSF RS.MI · CISA behavior'],
+ ['run7','run',5,'D','Continuous adversarial testing for prompt injection, tool abuse and guardrail bypass, gating changes to agent configuration.','SSDF PW.8.1 (800-218A) · 800-53 CA-8, RA-5 · NIST AI 100-2e2025, SP 2400-102 draft · CISA behavior'],
+ ['dat1','dat',1,'P','Data classification applied to prompts and context. Restricted data blocked from unapproved models.','800-53 AC-4, RA-2 · CSF PR.DS · NYDFS AI letter'],
+ ['dat2','dat',2,'D','Secrets kept out of context, with secret scanning on prompts, repositories and logs.','SSDF PS.1 · 800-53 IA-5(7) · CSF PR.DS'],
+ ['dat3','dat',3,'P','Untrusted content (issues, web pages, package docs) is treated as data and screened before it reaches an agent with tool access.','SSDF PW.5.1 (800-218A) · 800-53 SI-10 · AI 100-2e2025 indirect prompt injection · CISA behavior'],
+ ['dat4','dat',3,'P','Instruction files and prompts are versioned and changed only through review.','SSDF PS.1.1 · 800-53 CM-3 · CSF PR.PS'],
+ ['dat6','dat',3,'P','If you fine-tune models or build retrieval indexes for agents, that data is access-controlled, its provenance is tracked and it is checked for poisoning before use. Tick if you do neither.','SSDF PS.1.2, PW.3.1–PW.3.3 (800-218A) · 800-53 SI-7, SR-4',1],
+ ['dat5','dat',4,'D','Agent memory and knowledge stores have provenance, retention rules and poisoning checks.','800-53 SI-7 · SP 2400-102 draft memory poisoning · CISA behavior'],
+ ['cod1','cod',1,'D','A human reviews every AI-assisted change before merge.','SSDF PW.7 · 800-53 SA-11'],
+ ['cod2','cod',2,'D','Static analysis, secret, licence and dependency scanning on every pull request.','SSDF PW.7.2, PW.8 · 800-53 RA-5, SA-11 · SP 800-204D'],
+ ['cod3','cod',3,'P','Packages are verified as real and approved before install, to stop invented or look-alike dependencies.','SSDF PW.4.4 · 800-53 SR-4, SR-11 · SP 800-204D'],
+ ['cod6','cod',3,'P','Models, adapters, MCP servers and agent skills come only from approved sources, are integrity-checked by hash or signature and scanned before use, and are listed in an AI component inventory.','SSDF PW.4.4, PW.7.2, PS.3.2 (800-218A) · 800-53 CM-8, CM-14, SR-11 · CISA design',1],
+ ['cod4','cod',3,'P','Merge is gated by tests the implementing agent did not write or that were independently reviewed.','SSDF PW.8 · 800-53 SA-11'],
+ ['cod5','cod',4,'D','Signed builds with provenance linking artifact, commits, agent run and approver.','SSDF PS.2, PS.3 · 800-53 SR-4, CM-14, SI-7 · SP 800-204D · SLSA'],
+ ['ops1','ops',2,'D','Agent-authored changes labelled in version control. Metrics split agent from human.','800-53 AU-3, CM-3 · SOX ITGC'],
+ ['ops8','ops',2,'D','Prompts, tool calls and outputs of agent sessions are logged in a consistent, structured format and kept with the change they produced.','SSDF RV.1.1 (800-218A, High) · 800-53 AU-2, AU-3, AU-12 · CSF DE.CM',1],
+ ['ops2','ops',3,'P','Risk-tiered release policy as code. Deployment separated from customer exposure by flags or canaries.','SSDF PS.4.2 (1.2 draft) · 800-53 CM-3, CM-4 · CSF PR.PS'],
+ ['ops3','ops',3,'C','Rollback rehearsed and time to restore measured.','SSDF PS.4.3 (1.2 draft) · 800-53 CP-10 · CSF RC.RP'],
+ ['ops9','ops',3,'P','Each change to an agent\'s model version, system prompt, tools or scope passes a task-specific evaluation and prompt-injection test set before release, then rolls out in stages with a way back.','SSDF PW.8.1 (800-218A), PS.4 (1.2 draft) · 800-53 CM-3, CM-4, SA-11 · OMB M-25-21 pre-deployment testing · CISA behavior',1],
+ ['ops4','ops',3,'C','Agent incident runbook: who is on call, how to contain, classify and report, including regulatory notification deadlines. Postmortems find root causes and feed the register.','SSDF RV.2, RV.3 · 800-53 IR-4, IR-6, IR-8 · SP 800-61r3 · CSF RS.MA · NYDFS 72-hour notice'],
+ ['ops5','ops',4,'D','Full session traces retained and queryable for the audit period.','SSDF RV.1.1 · 800-53 AU-6, AU-11 · CSF DE.AE'],
+ ['ops6','ops',4,'C','Demotion triggers wired to metrics so autonomy drops without a meeting.','800-53 CA-7, SI-4 · AI RMF MANAGE · OMB M-25-21 ongoing monitoring'],
+ ['ops7','ops',5,'D','Monitoring for loops, cascades and conflicting actions between agents.','800-53 SI-4 · CSF DE.AE · SP 2400-102 draft · CISA structural']
+];
+const PHASES=[
+ {t:'Phase 0 · Baseline',d:'Weeks 1 to 4',goal:'Know where you start.',act:['Inventory tools, models and shadow use','Run this assessment with evidence','Record baseline lead time, change failure rate, restore time','Name the sponsor and an owner','Fix gaps in delivery foundations first: agents amplify a weak pipeline'],exit:'Evidence pack and baseline metrics signed off.',no:'Granting any agent autonomy above L1.'},
+ {t:'Phase 1 · Contain and standardise',d:'To Stage 2 · months 2 to 3',goal:'Make AI use visible and sanctioned.',act:['Enterprise tools, acceptable-use policy, data classification','Training on tools, policy and AI failure patterns','Label agent-authored changes; scanners on every pull request','Agents off personal credentials, into isolated workspaces'],exit:'All L1 and L2 guardrails verified.',no:'Multi-step agents with write access outside a branch.'},
+ {t:'Phase 2 · Enforce and verify',d:'To Stage 3 · months 3 to 9',goal:'Move rules out of prompts into systems, and protect reviewers.',act:['Agent identities, allowlists, deny rules, approval steps','Deterministic gates before human review; change size limits','Governance forum and autonomy register','Pilot one or two low-risk workflows at L3','Agent incident runbook and first drill'],exit:'L3 guardrails verified on the pilot. Review load and change failure ratio within target for eight weeks.',no:'Scaling beyond the pilot, or L3 on Tier 1 systems.'},
+ {t:'Phase 3 · Platform and scale',d:'To Stage 4 · months 9 to 18',goal:'One governed path from spec to deploy.',act:['Shared agent platform with uniform policy','Signed provenance and queryable traces','Kill-switch drills; automatic demotion triggers','Risk-tiered release policy as code','Role redesign; independent assurance'],exit:'L4 guardrails verified and an independent review completed.',no:'Management by exception on Tier 1 systems without executive risk acceptance.'},
+ {t:'Phase 4 · Optimise selectively',d:'Stage 5 · by workload',goal:'Remove approvals only where reversibility is proven.',act:['Choose workload classes that are low-risk and quickly reversible','Continuous adversarial testing','Monitoring across agents','Continuous attestation for audit'],exit:'Evidence stays current; any lapse returns the workload to Stage 4.',no:'Treating Stage 5 as an organisation-wide target.'}
+];
+const CTL=DIMS.filter(d=>d.g==='c').map(d=>d.id), OTH=DIMS.filter(d=>d.g!=='c').map(d=>d.id);
+
+const EXAMPLE={example:true,inUse:3,target:3,stageSel:0,
+ lv:{f1:3,f2:3,f3:3,f4:2,c1:3,c2:3,c3:3,c4:3,c5:3,o1:3,o2:2,o3:2},
+ ev:{f1:1,f2:1,f3:1,c1:1,c5:1,o2:1,o3:1},
+ guards:{gov1:1,gov2:1,gov3:1,gov7:1,gov9:1,gov4:1,idn1:1,idn6:1,idn2:1,run1:1,run2:1,dat1:1,dat2:1,dat4:1,cod1:1,cod2:1,ops1:1,ops8:1,ops3:1},
+ gate:{commit:'no',crit:'2',data:'internal',reach:'prod',rev:'yes',hist:'pilot'},
+ m:{ra:38,rh:22,ca:14,ch:9,hs:5,rw:15,rate:60,comp:9,plat:6}};
+const BLANK={example:false,inUse:1,target:2,stageSel:0,lv:{},ev:{},guards:{},gate:{...EXAMPLE.gate},m:{...EXAMPLE.m}};
+let S=JSON.parse(JSON.stringify(EXAMPLE));
+try{const r=localStorage.getItem('asdlc-v2');if(r){const p=JSON.parse(r);S={...BLANK,...p,gate:{...BLANK.gate,...(p.gate||{})},m:{...BLANK.m,...(p.m||{})}};}}catch(e){}
+const save=()=>{try{localStorage.setItem('asdlc-v2',JSON.stringify(S));}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function evd(st,id){const l=st.lv[id]||0;return l?Math.max(1,l-(st.ev[id]?0:1)):0;}
+function stageFrom(st,fn){
+  const c=CTL.map(id=>fn(st,id)).filter(Boolean),o=OTH.map(id=>fn(st,id)).filter(Boolean);
+  if(!c.length&&!o.length)return 0;
+  return Math.min(c.length?Math.min(...c):5,o.length?Math.min(...o)+1:5,5);
+}
+function compute(st){
+  const rated=DIMS.filter(d=>st.lv[d.id]).length;
+  const stage=stageFrom(st,evd),claimed=stageFrom(st,(s,id)=>s.lv[id]||0);
+  const cv=CTL.map(id=>evd(st,id)).filter(Boolean);
+  const assessed=cv.length===CTL.length?Math.min(...cv):(cv.length?Math.min(...cv):0);
+  let audited=0;for(let l=1;l<=5;l++){if(GUARDS.filter(g=>g[2]<=l).every(g=>st.guards[g[0]]))audited=l;else break;}
+  const earned=rated?Math.max(1,Math.min(assessed||1,audited||1)):0;
+  const lag=earned?Math.max(0,st.inUse-earned):0;
+  const done=GUARDS.filter(g=>st.guards[g[0]]).length;
+  const binding=DIMS.filter(d=>d.g==='c'&&evd(st,d.id)&&evd(st,d.id)<=earned).map(d=>d.name);
+  const missNext=GUARDS.filter(g=>g[2]<=Math.min(5,earned+1)&&!st.guards[g[0]]);
+  return {rated,stage,claimed,assessed,audited,earned,lag,done,binding,missNext};
+}
+function gate(st,earned){
+  const g=st.gate,caps=[];
+  if(g.commit==='yes')caps.push([2,'it commits money, contracts or filings']);
+  caps.push([{1:3,2:4,3:5}[g.crit],'system criticality tier '+g.crit]);
+  caps.push([{restricted:3,internal:4,public:5}[g.data],'data sensitivity']);
+  caps.push([g.reach==='prod'?(g.rev==='yes'?4:2):(g.rev==='yes'?5:3),g.reach==='prod'?(g.rev==='yes'?'production reach, reversible':'production reach with no tested way back'):(g.rev==='yes'?'non-production, reversible':'hard to undo')]);
+  caps.push([{none:2,pilot:4,proven:5}[g.hist],'track record']);
+  const task=Math.min(...caps.map(c=>c[0]));
+  const fin=earned?Math.min(task,earned):task;
+  const why=caps.filter(c=>c[0]===task).map(c=>c[1]);
+  return {task,fin,why,orgBound:earned&&earned<task};
+}
+function metrics(m){
+  const rl=m.ra/Math.max(1,m.rh),cf=m.ca/Math.max(.1,m.ch);
+  const gross=Math.max(0,m.hs-m.ra/60)*(1-m.rw/100)*m.rate,cost=m.comp+m.plat;
+  return {rl,cf,net:gross-cost,gross,cost};
+}
+
+function render(){
+  const c=compute(S);
+  $('exampleNote').innerHTML=S.example?`<div class="note w"><b>Example profile loaded</b><span class="muted">A mid-sized organisation that claims Stage 3 while evidence supports less. Change any answer to make it yours, or choose Start blank.</span></div>`:'';
+  const k=(cls,label,v,tag,tcls,help)=>`<div class="kpi ${cls}"><div class="row between"><span class="eyebrow">${label}</span><span class="tag ${tcls}">${tag}</span></div><div class="v">${v}</div><p class="muted">${help}</p></div>`;
+  const gap=c.claimed-c.stage;
+  $('kpis').innerHTML=
+   k(c.stage?'a':'','Evidenced stage',c.stage?`Stage ${c.stage}`:'—',c.stage?STAGES[c.stage].n:'Not assessed','a',c.rated?`${c.rated} of 12 rated. Claimed: Stage ${c.claimed}${gap>0?`, ${gap} above evidence`:''}.`:'Rate the dimensions in section 2.')+
+   k(c.earned?'a':'','Earned autonomy ceiling',c.earned?`L${c.earned}`:'—',c.earned?LN[c.earned].slice(3):'—','a',c.earned?`Assessed L${c.assessed||1}, audited L${c.audited||1}${c.audited===0?' with L1 gaps':''}. The lower one applies.`:'Set by control dimensions and verified guardrails.')+
+   k(c.lag?'b':(c.earned?'g':''),'Control lag',c.earned?(c.lag?`+${c.lag}`:'0'):'—',c.earned?(c.lag?'Over ceiling':'Within ceiling'):'—',c.lag?'b':'g',c.earned?`Agents run at L${S.inUse}. Controls support L${c.earned}.`:'Autonomy in use minus earned ceiling.')+
+   k(c.done===GUARDS.length?'g':'','Guardrails verified',`${c.done}/${GUARDS.length}`,`${Math.round(c.done/GUARDS.length*100)}%`,'',`Cleared through L${c.audited||0}. Next level needs ${c.missNext.length} more.`);
+  let b='';
+  if(!c.rated)b=`<div class="note"><b>Start with section 2</b><span class="muted">Rate each dimension, mark what you can evidence, then verify guardrails in section 3.</span></div>`;
+  else if(c.lag)b=`<div class="note b"><b>Control lag: agents run at L${S.inUse}, controls support L${c.earned}</b><span class="muted">Cap autonomy at L${c.earned} now, or close the gap before continuing. Binding controls: ${esc(c.binding.join(', ')||'guardrail verification')}. ${c.missNext.length} guardrail${c.missNext.length===1?'':'s'} missing for L${Math.min(5,c.earned+1)}.</span></div>`;
+  else if(gap>0)b=`<div class="note w"><b>Claimed Stage ${c.claimed}, evidenced Stage ${c.stage}</b><span class="muted">Autonomy in use is within the ceiling, but ${DIMS.filter(d=>S.lv[d.id]&&!S.ev[d.id]).length} dimension(s) lack evidence. Collect it before reporting the higher stage.</span></div>`;
+  else b=`<div class="note g"><b>Stage ${c.stage} ${STAGES[c.stage].n}: autonomy within the earned ceiling</b><span class="muted">To progress: ${esc(STAGES[c.stage].exit)}</span></div>`;
+  $('banner').innerHTML=b;
+
+  const sel=S.stageSel||c.stage||1,st=STAGES[sel];
+  $('stageStrip').innerHTML=[1,2,3,4,5].map(i=>`<button class="pick" data-act="stage" data-v="${i}" aria-pressed="${i===sel}"><span class="eyebrow">Stage ${i} · ceiling L${i}</span><b>${STAGES[i].n}</b>${i===c.stage?'<span class="you">You are here</span>':''}</button>`).join('');
+  $('stageDetail').innerHTML=`<div class="row between"><h3>Stage ${sel}: ${st.n}</h3><span class="tag a">Autonomy ceiling ${LN[sel]}</span></div><p class="measure">${esc(st.s)}</p><div class="grid3"><div class="box"><span class="eyebrow">Main risk at this stage</span><p class="desc">${esc(st.risk)}</p></div><div class="box"><span class="eyebrow">Exit gate: evidence to move on</span><p class="desc">${esc(st.exit)}</p></div><div class="box"><span class="eyebrow">Drop back a stage when</span><p class="desc">${esc(st.back)}</p></div></div>`;
+
+  const rv=DIMS.map(d=>evd(S,d.id)).filter(Boolean),minE=rv.length?Math.min(...rv):0,spread=rv.some(v=>v>minE);
+  $('dims').innerHTML=Object.keys(GROUPS).map(g=>{
+    const list=DIMS.filter(d=>g==='c'?d.g==='c':(g==='o'?d.id[0]==='o'&&d.g==='o':d.g==='f'));
+    return `<div class="stack"><h3>${g==='c'?'Controls':GROUPS[g]}</h3>${list.map(d=>{
+      const l=S.lv[d.id]||0,e=evd(S,d.id),low=e&&spread&&e===minE;
+      return `<div class="dim ${d.g==='c'?'ctl':''} ${low?'low':''}"><div class="row between"><div><span class="eyebrow">${GROUPS[d.g]}</span><h4>${d.name}</h4></div><span class="tag ${!l?'':(low?'b':(e<l?'w':'a'))}">${!l?'Unrated':(e<l?`Claimed L${l}, counts as L${e}`:`Evidenced L${e}`)}</span></div>
+      <div class="lv" role="group" aria-label="${d.name} level">${[1,2,3,4,5].map(i=>`<button data-act="lv" data-id="${d.id}" data-v="${i}" aria-pressed="${l===i}">L${i}</button>`).join('')}</div>
+      ${l?`<p class="desc">${esc(d.lv[l-1])}</p>${l<5?`<p class="muted"><b>L${l+1}:</b> ${esc(d.lv[l])}</p>`:''}`:`<p class="muted">L1: ${esc(d.lv[0])} · L3: ${esc(d.lv[2])} · L5: ${esc(d.lv[4])}</p>`}
+      <label class="chk" for="ev_${d.id}"><input type="checkbox" id="ev_${d.id}" data-ev="${d.id}" ${S.ev[d.id]?'checked':''}><span><b>Evidence on file.</b> <span class="muted">${esc(d.ev)}</span></span></label></div>`;}).join('')}</div>`;}).join('');
+  $('profile').innerHTML=DIMS.map(d=>{const l=S.lv[d.id]||0,e=evd(S,d.id);return `<div><span>${d.name}${d.g==='c'?' <span class="muted">●</span>':''}</span><span class="bar" role="img" aria-label="evidenced level ${e} of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=e?'on':(i<=l?'claim':'')}"></i>`).join('')}</span></div>`;}).join('')+`<p class="muted">● control dimension</p>`;
+  const mv=DIMS.filter(d=>S.lv[d.id]).sort((a,b2)=>evd(S,a.id)-evd(S,b2.id)||(a.g==='c'?-1:1)-(b2.g==='c'?-1:1)).slice(0,3);
+  $('moves').innerHTML=mv.length?`<ul class="tight">${mv.map(d=>{const l=S.lv[d.id],e=evd(S,d.id);return e<l?`<li><b>Evidence ${esc(d.name)}</b> at L${l}: ${esc(d.ev)}</li>`:(l<5?`<li><b>Raise ${esc(d.name)}</b> to L${l+1}: ${esc(d.lv[l])}</li>`:'');}).join('')}</ul>`:`<p class="muted">Appears once dimensions are rated.</p>`;
+
+  const T=S.target,req=GUARDS.filter(g=>g[2]<=T),ok=req.filter(g=>S.guards[g[0]]).length;
+  $('guardSum').innerHTML=`<span class="tag ${ok===req.length?'g':'b'}">${ok===req.length?`Cleared for L${T}`:`Not cleared for L${T}: ${req.length-ok} of ${req.length} missing`}</span>`;
+  $('guards').innerHTML=Object.keys(LAYERS).map(L=>`<div><div class="row between" style="padding:0 0 6px"><h3>${LAYERS[L]}</h3><span class="muted">${GUARDS.filter(g=>g[1]===L&&S.guards[g[0]]).length}/${GUARDS.filter(g=>g[1]===L).length} verified</span></div>${GUARDS.filter(g=>g[1]===L).map(g=>{const on=!!S.guards[g[0]],need=g[2]<=T;return `<div class="guard ${need?'':'later'} ${need&&!on?'miss':''}"><input type="checkbox" id="g_${g[0]}" data-guard="${g[0]}" ${on?'checked':''}><label for="g_${g[0]}" style="cursor:pointer;display:grid;gap:3px"><span>${esc(g[4])}</span><span class="refs">${esc(g[5])}</span></label><span class="row">${g[6]?'<span class="tag w">New in v3</span>':''}<span class="tag">${TYPE[g[3]]}</span><span class="tag ${need?'a':''}">from L${g[2]}</span></span></div>`;}).join('')}</div>`).join('');
+
+  const G=gate(S,c.earned);
+  $('gateOut').innerHTML=`<div class="note ${G.fin<=2?'w':(G.fin>=4?'g':'')}"><b>Allowed: ${LN[G.fin]}, ${OVERSIGHT[G.fin]}</b><span class="muted">Task risk allows up to L${G.task} (limited by ${esc(G.why.join(' and '))}). ${c.earned?(G.orgBound?`The organisation's earned ceiling of L${c.earned} is lower and applies.`:`The organisation's earned ceiling is L${c.earned}.`):'Complete the assessment to apply the organisational ceiling.'} Guardrails required: all marked from L${G.fin} and below.</span></div>`;
+
+  const m=S.m,M=metrics(m);
+  const inp=(key,label,step)=>`<label class="f" for="m_${key}">${label}<input type="number" id="m_${key}" data-m="${key}" value="${m[key]}" min="0" step="${step||1}"></label>`;
+  const card=(title,pair,body,val,cls,tag,read)=>`<div class="box" style="border-top:3px solid var(--${cls==='b'?'bad':cls==='w'?'warn':'good'})"><div class="row between"><h3>${title}</h3><span class="tag ${cls}">${tag}</span></div><p class="muted">${pair}</p>${body}<div class="row between" style="border-top:1px solid var(--line);padding-top:8px"><span class="eyebrow">Result</span><span class="out">${val}</span></div><p class="muted">${read}</p></div>`;
+  const rc=M.rl>1.5?'b':M.rl>1.2?'w':'g',cc=M.cf>1.25?'b':M.cf>1?'w':'g',nc=M.net<=0?'b':M.net<M.cost?'w':'g';
+  $('calc').innerHTML=
+   card('Review load ratio','Pairs with: agent changes merged per week.',`<div class="grid2">${inp('ra','Review minutes per agent change')}${inp('rh','Review minutes per human change')}</div>`,M.rl.toFixed(2)+'×',rc,rc==='b'?'Reviewers overloaded':rc==='w'?'Watch':'Sustainable',`Agent changes take ${M.rl.toFixed(2)} times the review effort of human ones. Above about 1.5, shrink change size and add gates before review rather than adding reviewers.`)+
+   card('Change failure ratio','Pairs with: deployment frequency.',`<div class="grid2">${inp('ca','Agent change failure rate %')}${inp('ch','Human change failure rate %')}</div>`,M.cf.toFixed(2)+'×',cc,cc==='b'?'Quality drift':cc==='w'?'Above baseline':'At or below baseline',`Failures are changes that needed a rollback, hotfix or revert. Above 1.0, hold autonomy where it is. Above target for two periods, lower it.`)+
+   card('Net value per task','Pairs with: task completion rate.',`<div class="grid2">${inp('hs','Human hours the task would take',.5)}${inp('rw','Rework or revert rate %')}${inp('rate','Loaded cost per hour')}${inp('comp','Model cost per task')}${inp('plat','Platform and licence share per task')}</div>`,(M.net<0?'−':'')+Math.abs(M.net).toFixed(0),nc,nc==='b'?'Negative':nc==='w'?'Thin':'Positive',`(Hours saved − review hours) × (1 − rework) × rate, minus ${M.cost.toFixed(0)} in model and platform cost. Same currency as your rate. Excludes the cost of incidents, so read it alongside the failure ratio.`);
+
+  const ph=!c.stage?0:Math.min(4,c.stage);
+  $('phases').innerHTML=PHASES.map((p,i)=>`<div class="phase ${i===ph?'now':''}"><div class="row between"><span class="eyebrow">${p.d}</span>${i===ph?'<span class="tag a">Your phase</span>':''}</div><h3>${p.t}</h3><p class="desc"><b>${p.goal}</b></p><ul class="tight">${p.act.map(a=>`<li>${a}</li>`).join('')}</ul><p class="desc"><b>Exit evidence:</b> ${p.exit}</p><p class="muted"><b>Not yet:</b> ${p.no}</p></div>`).join('');
+
+  $('inUse').value=S.inUse;$('target').value=S.target;
+  for(const k2 in S.gate){const el=$('g_'+k2);if(el)el.value=S.gate[k2];}
+}
+function summary(){
+  const c=compute(S),G=gate(S,c.earned),M=metrics(S.m);
+  return ['AGENTIC SDLC MATURITY SUMMARY',
+   `Evidenced stage: ${c.stage?`Stage ${c.stage} ${STAGES[c.stage].n}`:'not assessed'} (claimed Stage ${c.claimed})`,
+   `Earned autonomy ceiling: L${c.earned} (assessed L${c.assessed||1}, audited L${c.audited||1})`,
+   `Autonomy in use: L${S.inUse} | Control lag: ${c.lag}`,
+   `Guardrails verified: ${c.done}/${GUARDS.length}`,'','DIMENSIONS (claimed / evidenced)',
+   ...DIMS.map(d=>`- ${d.name}: L${S.lv[d.id]||0} / L${evd(S,d.id)}${S.lv[d.id]&&!S.ev[d.id]?' (no evidence)':''}`),'',
+   `GUARDRAILS MISSING FOR L${S.target}`,...GUARDS.filter(g=>g[2]<=S.target&&!S.guards[g[0]]).map(g=>`- [${LAYERS[g[1]]}, from L${g[2]}] ${g[4]}\n    Refs: ${g[5]}`),'',
+   `TASK GATE: allowed ${LN[G.fin]} (task risk L${G.task})`,
+   `METRICS: review load ${M.rl.toFixed(2)}x | change failure ratio ${M.cf.toFixed(2)}x | net value per task ${M.net.toFixed(0)}`].join('\n');
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
+  if(a==='lv'){const id=t.dataset.id,v=+t.dataset.v;if(S.lv[id]===v){delete S.lv[id];delete S.ev[id];}else S.lv[id]=v;S.example=false;}
+  else if(a==='stage')S.stageSel=+t.dataset.v;
+  else if(a==='example')S=JSON.parse(JSON.stringify(EXAMPLE));
+  else if(a==='clear')S=JSON.parse(JSON.stringify(BLANK));
+  else if(a==='copy'){const txt=summary();const show=ok=>{$('copyOut').innerHTML=`<div class="note ${ok?'g':''}"><b>${ok?'Summary copied to clipboard':'Select and copy the summary below'}</b><textarea id="sumText" readonly aria-label="Assessment summary">${esc(txt)}</textarea></div>`;};
+    try{navigator.clipboard.writeText(txt).then(()=>show(true),()=>show(false));}catch(err){show(false);}return;}
+  save();render();
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.ev){if(t.checked)S.ev[t.dataset.ev]=1;else delete S.ev[t.dataset.ev];S.example=false;}
+  else if(t.dataset.guard){if(t.checked)S.guards[t.dataset.guard]=1;else delete S.guards[t.dataset.guard];S.example=false;}
+  else if(t.dataset.bind)S[t.dataset.bind]=+t.value;
+  else if(t.dataset.gate)S.gate[t.dataset.gate]=t.value;
+  else if(t.dataset.m){S.m[t.dataset.m]=Math.max(0,+t.value||0);}
+  else return;
+  save();render();
+});
+render();
+</script>
+</body>
+</html>
