@@ -1,3 +1,8 @@
+---
+title: "1. Stages and autonomy levels"
+parent: "The standard"
+nav_order: 1
+---
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 <!-- Copyright 2026 Composable Systems -->
 
@@ -15,7 +20,7 @@ A **stage** describes what the organisation can safely run, and sets a ceiling o
 | **L4 Approver** | Agent acts end to end. Human approves exceptions and high-impact actions. | Management by exception |
 | **L5 Observer** | Agent acts without approval. Human monitors and can stop it. | Monitoring plus kill switch |
 
-Level names follow Feng, McDonald and Zhang, *Levels of Autonomy for AI Agents* (2025), which defines levels by the role the human keeps.
+Level names follow Feng, McDonald and Zhang, *Levels of Autonomy for AI Agents* (2025), which defines levels by the role the human keeps. What each level means in practice for each phase of delivery is set out in [9. Lifecycle phase guidance](09-lifecycle-phases.md).
 
 ## Stages
 

@@ -1,3 +1,7 @@
+---
+title: "Naming policy"
+nav_order: 9
+---
 # Naming and trademark policy
 
 The licenses in this repository cover copyright. They do not grant rights to the name **Agentic SDLC Maturity Framework** or to the name and marks of **Composable Systems**. This policy says how you may use the names, so that adopters can tell the official framework apart from adaptations.

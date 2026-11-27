@@ -6,11 +6,15 @@ A maturity model, guardrail catalogue and governance operating model for organis
 
 Version 3, November 2026. Maintained by [Composable Systems](https://composablesys.sa).
 
+**Documentation site:** https://qaiserislamrao.github.io/AgenticDelivery/  
+**Assessment tool:** https://qaiserislamrao.github.io/AgenticDelivery/tool/
+
 ## What's in this repository
 
 | Path | Contents | License |
 |---|---|---|
-| [`standard/`](standard/) | The framework itself: stages, assessment dimensions, 44 guardrails, task autonomy gate, governance model, NIST and US compliance crosswalk, metrics and roadmap | [CC BY 4.0](standard/LICENSE) |
+| [`standard/`](standard/) | The framework: guide, stages, assessment dimensions, 44 guardrails, task autonomy gate, governance model, NIST and US compliance crosswalk, metrics, roadmap, lifecycle phase guidance, assessment method, glossary and FAQ | [CC BY 4.0](standard/LICENSE) |
+| [`standard/templates/`](standard/templates/) | Autonomy register, guardrail verification checklist, evidence request, assessment report, task gate record, exception record, agent incident postmortem | [CC BY 4.0](standard/LICENSE) |
 | [`tool/`](tool/) | Interactive self-assessment tool: a single HTML page with no build step and no server | [Apache 2.0](LICENSE) |
 
 ## The framework at a glance
@@ -20,14 +24,23 @@ Version 3, November 2026. Maintained by [Composable Systems](https://composables
 - **Twelve dimensions**, scored on evidence. Six are controls, and the lowest control caps autonomy.
 - **44 guardrails** in six layers, each tied to the autonomy level that needs it and mapped to NIST SSDF, SP 800-218A, SP 800-53, CSF 2.0, AI RMF, CISA guidance and US regulatory expectations.
 - **A per-workflow autonomy gate**, a **governance operating model** with automatic demotion triggers, **paired metrics** and a **transition roadmap**.
+- **Lifecycle phase guidance** for plan, develop, build, test, release, deploy and operate, and an **assessment method** with seven templates.
 
-Start with [`standard/README.md`](standard/README.md).
+## Documentation
+
+| Start here | |
+|---|---|
+| [Framework guide](standard/00-introduction.md) | Purpose, principles, how the parts fit, where each reader should start |
+| [The standard](standard/README.md) | The nine normative documents |
+| [Running an assessment](standard/10-assessment-method.md) | Roles, steps, evidence rules and verification methods |
+| [Templates](standard/templates/README.md) | Ready-to-use register, checklist, report and record templates |
+| [Glossary and FAQ](standard/11-glossary-faq.md) | Terms and common questions |
 
 ## Using the assessment tool
 
 Open [`tool/index.html`](tool/index.html) in any modern browser. Answers are kept in that browser only; nothing is sent anywhere. **Copy summary** produces a plain-text result you can paste into a report.
 
-To host it, enable GitHub Pages for this repository (Settings → Pages → deploy from branch `main`, folder `/`). The tool is then served at `/tool/`.
+The documentation site and the tool are published with GitHub Pages from the `main` branch. The site uses the [Just the Docs](https://just-the-docs.com) theme, configured in `_config.yml`.
 
 ## Licensing
 

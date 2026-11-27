@@ -1,3 +1,8 @@
+---
+title: "The standard"
+nav_order: 3
+has_children: true
+---
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 <!-- Copyright 2026 Composable Systems -->
 
@@ -17,6 +22,9 @@ For organisations moving from traditional software delivery to agent-assisted an
 6. [NIST and US compliance crosswalk](06-us-compliance-crosswalk.md)
 7. [Metrics](07-metrics.md)
 8. [Transition roadmap](08-roadmap.md)
+9. [Lifecycle phase guidance](09-lifecycle-phases.md)
+
+Also see the [framework guide](00-introduction.md), [running an assessment](10-assessment-method.md), the [templates](templates/README.md) and the [glossary and FAQ](11-glossary-faq.md).
 
 ## How to apply it
 

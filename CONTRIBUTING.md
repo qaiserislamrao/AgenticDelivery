@@ -1,3 +1,7 @@
+---
+title: "Contributing"
+nav_order: 8
+---
 # Contributing
 
 Thank you for helping improve the Agentic SDLC Maturity Framework. Issues, corrections and pull requests are welcome.

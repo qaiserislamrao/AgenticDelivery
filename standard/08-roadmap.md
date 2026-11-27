@@ -1,3 +1,8 @@
+---
+title: "8. Transition roadmap"
+parent: "The standard"
+nav_order: 8
+---
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 <!-- Copyright 2026 Composable Systems -->
 

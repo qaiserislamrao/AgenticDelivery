@@ -1,0 +1,2 @@
+Workflow ID,Workflow,Lifecycle phases,Owner,Agent and model,Agent identity,Criticality tier,Data class,Reaches production,Tested rollback (date),Task gate result,Approved level,Level in use,Guardrails verified (ref),Impact assessment (ref),Obligations,Exceptions (ID and expiry),Approved by,Approval date,Next review,Status,Credentials revoked (date)
+WF-001,"Dependency updates, internal Tier 3 services","Develop, Build",Platform lead,,,3,Internal,No,,L4,L3,L3,,,,,,,,Active,

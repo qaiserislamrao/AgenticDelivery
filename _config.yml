@@ -1,0 +1,44 @@
+# GitHub Pages site for the Agentic SDLC Maturity Framework
+title: Agentic SDLC Maturity Framework
+description: Maturity model, guardrails and governance for agent-assisted and agent-run software delivery
+baseurl: "/AgenticDelivery"
+url: "https://qaiserislamrao.github.io"
+
+remote_theme: just-the-docs/just-the-docs@v0.10.1
+plugins:
+  - jekyll-remote-theme
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-titles-from-headings
+  - jekyll-default-layout
+
+relative_links:
+  enabled: true
+  collections: false
+
+search_enabled: true
+heading_anchors: true
+back_to_top: true
+back_to_top_text: "Back to top"
+
+mermaid:
+  version: "10.9.1"
+
+aux_links:
+  "Assessment tool": "https://qaiserislamrao.github.io/AgenticDelivery/tool/"
+  "GitHub": "https://github.com/qaiserislamrao/AgenticDelivery"
+
+gh_edit_link: true
+gh_edit_link_text: "Edit this page on GitHub"
+gh_edit_repository: "https://github.com/qaiserislamrao/AgenticDelivery"
+gh_edit_branch: "main"
+gh_edit_view_mode: "tree"
+
+footer_content: "© 2026 Composable Systems. Framework content licensed under CC BY 4.0; assessment tool licensed under Apache 2.0. Guidance only: not a certification and not legal advice."
+
+exclude:
+  - README.md
+  - NOTICE
+  - LICENSE
+  - standard/LICENSE

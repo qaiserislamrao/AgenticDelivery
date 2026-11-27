@@ -1,3 +1,8 @@
+---
+title: "7. Metrics"
+parent: "The standard"
+nav_order: 7
+---
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 <!-- Copyright 2026 Composable Systems -->
 

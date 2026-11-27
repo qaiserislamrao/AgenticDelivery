@@ -1,3 +1,8 @@
+---
+title: "5. Governance operating model"
+parent: "The standard"
+nav_order: 5
+---
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 <!-- Copyright 2026 Composable Systems -->
 
@@ -20,11 +25,11 @@ An agent is never accountable. Every agent, workflow and agent-authored change h
 
 ## The autonomy register
 
-One entry per agent workflow, holding at least: workflow and owner, approved autonomy level, criticality tier, data class, the task gate result, guardrails verified (and by whom), impact assessment where required (gov8), applicable obligations (for example SOX, NYDFS, FedRAMP or CMMC scope), exceptions with expiry dates, and the next review date.
+One entry per agent workflow, using the [autonomy register template](templates/autonomy-register.md), holding at least: workflow and owner, approved autonomy level, criticality tier, data class, the task gate result, guardrails verified (and by whom), impact assessment where required (gov8), applicable obligations (for example SOX, NYDFS, FedRAMP or CMMC scope), exceptions with expiry dates, and the next review date.
 
 ## Raising autonomy
 
-1. The owner proposes the workflow, target level and stop conditions.
+1. The owner proposes the workflow, target level and stop conditions, using the [task gate record](templates/task-gate-record.md).
 2. The [task autonomy gate](04-task-autonomy-gate.md) is run and recorded.
 3. Guardrails for the target level are verified by someone other than the owner.
 4. A time-boxed pilot runs on a limited scope with agreed metrics.
@@ -41,6 +46,8 @@ Autonomy drops one level, without waiting for a meeting, when:
 - the agent change failure ratio stays above target for two periods running;
 - review load exceeds reviewer capacity, or approvals are too fast to be real;
 - a kill-switch drill fails, or the register entry passes its review date.
+
+Exceptions to these rules are recorded with the [exception record](templates/exception-record.md) and expire within 90 days. Agent incidents are reviewed with the [agent incident postmortem](templates/agent-incident-postmortem.md).
 
 ## Related standards
 

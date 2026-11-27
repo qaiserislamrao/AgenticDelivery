@@ -1,9 +1,14 @@
+---
+title: "2. Assessment dimensions"
+parent: "The standard"
+nav_order: 2
+---
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 <!-- Copyright 2026 Composable Systems -->
 
 # 2. Assessment dimensions
 
-Twelve dimensions, each scored from L1 to L5. Pick the level that describes most teams today. A level counts only if the listed evidence exists and someone other than the assessor could inspect it; **a level without evidence counts one lower**.
+Twelve dimensions, each scored from L1 to L5. Pick the level that describes most teams today. A level counts only if the listed evidence exists and someone other than the assessor could inspect it; **a level without evidence counts one lower**. How to run the assessment is described in [Running an assessment](10-assessment-method.md).
 
 Six dimensions are **controls**. The lowest control sets the assessed autonomy ceiling. The other six may trail the controls by one level before they hold the stage back.
 
@@ -15,6 +20,7 @@ Six dimensions are **controls**. The lowest control sets the assessed autonomy c
 4. Audited ceiling = highest autonomy level whose guardrails in [3. Guardrail catalogue](03-guardrail-catalogue.md) are all verified.
 5. **Earned ceiling = the lower of assessed and audited.**
 6. Control lag = highest autonomy any agent workflow runs at, minus the earned ceiling. Any positive value means autonomy must be capped or controls raised.
+7. **Scope.** The ceiling can be computed for a defined scope, such as the whole organisation, one platform, one team or one pilot, using only the controls and guardrails that apply within it. A workflow may run up to the ceiling of the narrowest scope that contains it, and only with the governance forum's approval.
 
 Reassess every 60 to 90 days, and after any agent-caused incident.
 

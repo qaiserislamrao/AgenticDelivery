@@ -1,3 +1,8 @@
+---
+title: "3. Guardrail catalogue"
+parent: "The standard"
+nav_order: 3
+---
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 <!-- Copyright 2026 Composable Systems -->
 
@@ -5,7 +10,7 @@
 
 Guardrails accumulate: an autonomy level requires its own guardrails and every lower level's. Mark a guardrail verified only when it is **enforced in a system and tested**, not when it is written in a policy or a prompt. Instructions to a model are guidance. A guardrail is something the agent cannot talk its way past.
 
-44 guardrails across 6 layers. References use these short forms: SSDF = NIST SP 800-218 (tasks marked 800-218A come from the generative AI profile); 800-53 = NIST SP 800-53 Rev 5; CSF = NIST CSF 2.0 category; CISA = risk category in *Careful Adoption of Agentic AI Services* (2026). See [6. US compliance crosswalk](06-us-compliance-crosswalk.md).
+44 guardrails across 6 layers. References use these short forms: SSDF = NIST SP 800-218 (tasks marked 800-218A come from the generative AI profile); 800-53 = NIST SP 800-53 Rev 5; CSF = NIST CSF 2.0 category; CISA = risk category in *Careful Adoption of Agentic AI Services* (2026). See [6. US compliance crosswalk](06-us-compliance-crosswalk.md). To record verification, use the [guardrail verification checklist](templates/guardrail-verification.md).
 
 ## Required guardrails by level
 

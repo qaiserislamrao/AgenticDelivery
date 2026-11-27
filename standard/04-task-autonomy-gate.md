@@ -1,9 +1,14 @@
+---
+title: "4. Task autonomy gate"
+parent: "The standard"
+nav_order: 4
+---
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 <!-- Copyright 2026 Composable Systems -->
 
 # 4. Task autonomy gate
 
-Capability is not permission. Each agent workflow gets the **lowest** level allowed by its own risk factors, and never more than the organisation's earned ceiling from [2. Assessment dimensions](02-assessment-dimensions.md). Record the result in the autonomy register (guardrail gov4).
+Capability is not permission. Each agent workflow gets the **lowest** level allowed by its own risk factors, and never more than the organisation's earned ceiling from [2. Assessment dimensions](02-assessment-dimensions.md). Record the result with the [task gate record](templates/task-gate-record.md) and in the [autonomy register](templates/autonomy-register.md) (guardrail gov4).
 
 ## Risk factors and the highest level each allows
 

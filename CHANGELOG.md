@@ -1,4 +1,15 @@
+---
+title: "Changelog"
+nav_order: 7
+---
 # Changelog
+
+## v3.1, November 2026: full documentation
+
+- Added the framework guide (purpose, principles, how the parts fit, reading paths by role), lifecycle phase guidance for seven delivery phases at each autonomy level, the assessment method, and a glossary and FAQ.
+- Added seven templates: autonomy register, guardrail verification checklist, evidence request, assessment report, task gate record, exception record and agent incident postmortem.
+- Clarified that the earned ceiling can be computed for a defined scope such as a pilot (scoring rule 7), resolving the conflict between the roadmap's L3 pilots and the organisation-wide ceiling.
+- Published the documentation as a searchable site, linked from the assessment tool.
 
 ## v3.0, November 2026: NIST and US compliance review
 
