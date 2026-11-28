@@ -1,0 +1,28 @@
+// Site-specific overrides for the Just the Docs theme.
+
+// Keep the long site title inside the sidebar header instead of
+// wrapping onto three lines and being clipped at the top.
+.site-title {
+  font-size: 1.125rem !important;
+  line-height: 1.3;
+  white-space: normal;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+@media (min-width: 50rem) {
+  .site-header {
+    min-height: 4rem;
+    height: auto;
+  }
+}
+
+// Align table headers with their cell content.
+.main-content th {
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.main-content td {
+  vertical-align: top;
+}
